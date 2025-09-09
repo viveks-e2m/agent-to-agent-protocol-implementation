@@ -19,13 +19,20 @@ This project demonstrates how to implement agent-to-agent communication using La
    - Decision Agent: Makes decisions based on analysis
    - Communication Agent: Handles inter-agent messaging
 
-2. **LangGraph Workflows**:
+2. **LLM Integration**:
+   - All agents use LLMs for intelligent processing
+   - Automatic switching between real and mock LLMs
+   - Support for environment-based API key configuration
+   - Customizable prompts for each agent type
+   - Support for multiple LLM providers
+
+3. **LangGraph Workflows**:
    - Sequential workflows
    - Parallel processing
    - Conditional branching
    - State management
 
-3. **Communication Protocols**:
+4. **Communication Protocols**:
    - Direct messaging
    - Broadcast messaging
    - Request-response patterns
@@ -44,7 +51,18 @@ This project demonstrates how to implement agent-to-agent communication using La
    pip install -r requirements.txt
    ```
 
-3. Run the demonstration:
+3. Set up your OpenAI API key:
+   - Copy the `.env.example` file to `.env`:
+     ```
+     cp .env.example .env
+     ```
+   - Edit the `.env` file and replace `your-openai-api-key-here` with your actual OpenAI API key
+   - Alternatively, you can set the environment variable directly:
+     ```
+     export OPENAI_API_KEY='your-api-key-here'
+     ```
+
+4. Run the demonstration:
    ```
    python main.py
    ```
@@ -61,10 +79,12 @@ The demo includes several scenarios:
 
 - [Demo Guide](DEMO_GUIDE.md) - How to run and understand the demo
 - [Extending Agents](EXTENDING_AGENTS.md) - How to create new agent types
+- [LLM Integration](LLM_INTEGRATION.md) - How LLMs are integrated and used
 
 ## Requirements
 
 - Python 3.8 or higher
 - LangGraph
 - LangChain
+- OpenAI Python package
 - Other dependencies listed in requirements.txt

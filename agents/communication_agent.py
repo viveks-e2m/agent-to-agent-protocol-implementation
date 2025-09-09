@@ -3,6 +3,7 @@ from messages.models import Message
 from typing import Optional, Dict, List
 import asyncio
 
+
 class CommunicationAgent(BaseAgent):
     def __init__(self, name: str = "communication_agent"):
         super().__init__(name)
@@ -10,7 +11,7 @@ class CommunicationAgent(BaseAgent):
         
     async def process_message(self, message: Message) -> Optional[Message]:
         """
-        Route messages to appropriate agents.
+        Route messages to appropriate agents using LLM intelligence.
         """
         try:
             # Handle registration requests
@@ -31,12 +32,18 @@ class CommunicationAgent(BaseAgent):
                 self.state.add_message(response)
                 return response
                 
+            # Use LLM to analyze message and determine appropriate action
+            system_prompt = "You are an intelligent communication coordinator that routes messages between agents."
+            user_prompt = f"Analyze this message and determine the best action:\n\nFrom: {message.sender}\nTo: {message.recipient}\nType: {message.type}\nContent: {message.content}\n\nShould this message be routed, broadcast, or require special handling?"
+            
+            analysis = await self.generate_response_with_llm(system_prompt, user_prompt)
+            
             # Handle message routing
-            elif message.recipient:
+            if message.recipient:
                 if message.recipient in self.agent_registry:
                     target_agent = self.agent_registry[message.recipient]
                     # In a real implementation, we would forward the message
-                    self.logger.info(f"Routing message to {message.recipient}")
+                    self.logger.info(f"Routing message to {message.recipient}. LLM analysis: {analysis}")
                     return None
                 else:
                     error_msg = f"Recipient {message.recipient} not found"
@@ -44,7 +51,7 @@ class CommunicationAgent(BaseAgent):
                     return await self.handle_error(Exception(error_msg), "routing message")
                     
             else:
-                self.logger.info(f"CommunicationAgent received unroutable message: {message.type}")
+                self.logger.info(f"CommunicationAgent received unroutable message: {message.type}. LLM analysis: {analysis}")
                 return None
         except Exception as e:
             return await self.handle_error(e, "processing communication request")

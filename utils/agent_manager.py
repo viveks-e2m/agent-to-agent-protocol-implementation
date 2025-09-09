@@ -4,6 +4,7 @@ from agents.research_agent import ResearchAgent
 from agents.analysis_agent import AnalysisAgent
 from agents.decision_agent import DecisionAgent
 from agents.communication_agent import CommunicationAgent
+from messages.models import MessageType
 import asyncio
 
 class AgentManager:
@@ -39,7 +40,7 @@ class AgentManager:
         """Get names of all registered agents."""
         return list(self.agents.keys())
         
-    async def send_message(self, sender: str, recipient: str, content: dict, msg_type: str = "request"):
+    async def send_message(self, sender: str, recipient: str, content: dict, msg_type = "request"):
         """Send a message from one agent to another."""
         if sender not in self.agents:
             raise ValueError(f"Sender agent '{sender}' not found")
@@ -47,7 +48,13 @@ class AgentManager:
         if recipient not in self.agents:
             raise ValueError(f"Recipient agent '{recipient}' not found")
             
-        message = await self.agents[sender].send_message(recipient, content, msg_type)
+        # Convert string message type to MessageType enum
+        if isinstance(msg_type, str):
+            msg_type_enum = getattr(MessageType, msg_type.upper(), MessageType.REQUEST)
+        else:
+            msg_type_enum = msg_type
+            
+        message = await self.agents[sender].send_message(recipient, content, msg_type_enum)
         self.message_queue.append({
             "message": message,
             "processed": False

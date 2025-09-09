@@ -7,6 +7,10 @@ Main entry point for the Agent-to-Agent Communication Demo using LangGraph
 import asyncio
 import sys
 import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Add the current directory to the Python path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))

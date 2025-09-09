@@ -3,4 +3,5 @@ langchain==0.3.0
 langchain-openai==0.2.0
 langchain-core==0.3.0
 pydantic==2.10.5
-asyncio
+openai==1.107.0
+python-dotenv==1.1.1
